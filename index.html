@@ -334,6 +334,16 @@ if(!db.tempPhoto20261206Imported){
   db.tempPhoto20261206Imported=true;
  }
 }
+/* pH medido em 06/12/2026 pelo proprietário. */
+if(!db.phTest20261206Imported){
+ const a=db.aquariums.find(a=>a.id==='aq220');
+ if(a&&Array.isArray(a.tests)){
+  const t=a.tests.find(t=>t.id==='temp-20261206-photo');
+  if(t&&!t.ph){t.ph='8.0';t.notes=[t.notes,'pH Sera: 8,0, resultado comunicado pelo proprietário.'].filter(Boolean).join(' | ');}
+  else if(!a.tests.some(t=>String(t.date).slice(0,10)==='2026-12-06'&&t.ph))a.tests.push({id:'ph-20261206',date:'2026-12-06',ph:'8.0',kh:'',gh:'',no2:'',temp:'',notes:'pH Sera: 8,0, resultado comunicado pelo proprietário.'});
+  db.phTest20261206Imported=true;
+ }
+}
 /* Dados públicos de alimentação; manter histórico apenas de refeições confirmadas. */
 const feedingData={
  foods:[
