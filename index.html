@@ -355,6 +355,17 @@ if(!db.no2Test20261206Imported){
   db.no2Test20261206Imported=true;
  }
 }
+/* KH de 06/12/2026: seis gotas. */
+if(!db.khTest20261206Imported){
+ const a=db.aquariums.find(a=>a.id==='aq220');
+ if(a&&Array.isArray(a.tests)){
+  const t=a.tests.find(t=>t.id==='temp-20261206-photo');
+  const note='KH Sera: 6 gotas até amarelo, equivalente a 6 °dKH.';
+  if(t&&!t.kh){t.kh='6';t.notes=[t.notes,note].filter(Boolean).join(' | ');}
+  else if(!a.tests.some(t=>String(t.date).slice(0,10)==='2026-12-06'&&t.kh))a.tests.push({id:'kh-20261206',date:'2026-12-06',ph:'',kh:'6',gh:'',no2:'',temp:'',notes:note});
+  db.khTest20261206Imported=true;
+ }
+}
 /* Dados públicos de alimentação; manter histórico apenas de refeições confirmadas. */
 const feedingData={
  foods:[
