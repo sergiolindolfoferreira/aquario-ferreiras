@@ -344,6 +344,17 @@ if(!db.phTest20261206Imported){
   db.phTest20261206Imported=true;
  }
 }
+/* Nitritos de 06/12/2026: leitura visual da fotografia. */
+if(!db.no2Test20261206Imported){
+ const a=db.aquariums.find(a=>a.id==='aq220');
+ if(a&&Array.isArray(a.tests)){
+  const t=a.tests.find(t=>t.id==='temp-20261206-photo');
+  const note='NO₂ Sera: leitura visual aproximada ≤0,01 mg/L, cor amarela.';
+  if(t&&!t.no2){t.no2='≤0.01';t.notes=[t.notes,note].filter(Boolean).join(' | ');}
+  else if(!a.tests.some(t=>String(t.date).slice(0,10)==='2026-12-06'&&t.no2))a.tests.push({id:'no2-20261206',date:'2026-12-06',ph:'',kh:'',gh:'',no2:'≤0.01',temp:'',notes:note});
+  db.no2Test20261206Imported=true;
+ }
+}
 /* Dados públicos de alimentação; manter histórico apenas de refeições confirmadas. */
 const feedingData={
  foods:[
