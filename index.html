@@ -326,6 +326,14 @@ if(!db.ghDropsTest20261122Imported){
   db.ghDropsTest20261122Imported=true;
  }
 }
+/* Temperatura de 06/12/2026, leitura fotográfica aproximada. */
+if(!db.tempPhoto20261206Imported){
+ const a=db.aquariums.find(a=>a.id==='aq220');
+ if(a&&Array.isArray(a.tests)){
+  if(!a.tests.some(t=>t.id==='temp-20261206-photo'))a.tests.push({id:'temp-20261206-photo',date:'2026-12-06',ph:'',kh:'',gh:'',no2:'',temp:'25',notes:'Temperatura estimada pela fotografia: aproximadamente 25 °C; leitura exata não confirmada.'});
+  db.tempPhoto20261206Imported=true;
+ }
+}
 /* Dados públicos de alimentação; manter histórico apenas de refeições confirmadas. */
 const feedingData={
  foods:[
